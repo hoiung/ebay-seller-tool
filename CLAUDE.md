@@ -29,7 +29,7 @@
 
 ### Solo Workflow Overview
 
-**Context**: read the injected `SST3 CONTEXT GAUGE` line; `/clear` between unrelated tasks
+**Context**: read the injected `SST3 CONTEXT GAUGE` line
 **Content Budget**: `/Leader` stages load per-stage subsets via `load-stage-rules.sh`
 **Handover at**: ~50% remaining — on long/multi-phase work the agent writes the handover and stops with `Needs you: /compact`, then continues after the compact; never operate below 50% remaining (near-completion exemption: ~2-3 turns from done at ~51% → finish; STANDARDS.md "Keep Going Until Done").
 **Issue Header**: `## Solo Assignment (SST3 Automated)`
@@ -79,7 +79,7 @@ See: `../dotfiles/SST3/reference/research-reference-guide.md` for complete guide
 
 | Step | Model | Purpose | Invocation |
 |------|-------|---------|------------|
-| Preflight | script | Mechanical checks: reviewed tree and SHA, net-new doc-lint / doc-link findings, `#<issue>` on every commit, no temp file or debug statement | `bash $SST3/ralph-preflight.sh <worktree> <sha> <issue>` — exit 0 before Sonnet is dispatched |
+| Preflight | script | Mechanical checks: reviewed tree and SHA, net-new doc-lint / doc-link findings, `#<issue>` on every commit, no temp file or debug statement | `bash $SST3/ralph-preflight.sh <worktree> <sha> <issue>` (`$SST3`: Leader.md "SST3 script path") — exit 0 before Sonnet is dispatched |
 | Sonnet | `sonnet` (required) | Surface and logic checks | `Agent(model=sonnet, subagent_type=ralph-review, run_in_background=false, prompt="Review per SST3/ralph/sonnet-review.md...")` |
 | Opus | `opus` (required) | Deep analysis | `Agent(model=opus, subagent_type=ralph-review, run_in_background=false, prompt="Review per SST3/ralph/opus-review.md...")` |
 
